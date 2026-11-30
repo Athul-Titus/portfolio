@@ -13,8 +13,54 @@ export const projects = [
     tags: ['React', 'Node.js', 'AI', 'Full Stack', 'Vercel'],
     github: 'https://github.com/Athul-Titus/Talent-Search',
     liveUrl: 'https://talent-search-eight.vercel.app',
+    image: 'projects/cymonic.jpg',
     featured: true,
     color: '#E63946',
+  },
+  {
+    title: 'PlacePilot',
+    description:
+      'Personal placement and job application operating system built for engineering students managing On-Campus and Off-Campus drives. Features 30-second quick add, smart duplicate detection, and a Supabase-backed relational workflow.',
+    tags: ['React', 'TypeScript', 'Tailwind CSS', 'Supabase', 'Vercel'],
+    github: 'https://github.com/Athul-Titus/PlacePilot',
+    liveUrl: 'https://placepilot-ashen.vercel.app',
+    images: [
+      'projects/placepilot-dashboard.png',
+      'projects/placepilot-oncampus.png',
+      'projects/placepilot-calendar.png',
+    ],
+    featured: true,
+    color: '#65A30D',
+  },
+  {
+    title: 'RoomMate OS',
+    description:
+      'Shared-rental and flatmate matching platform built for working professionals in India. Combines rapid lifestyle compatibility scoring, double opt-in real-time WebSocket chat, group formation, and admin-reviewed property listings.',
+    tags: ['Python', 'WebSockets', 'Full Stack', 'Matching Engine'],
+    github: 'https://github.com/Athul-Titus/RoomMate-OS',
+    liveUrl: null,
+    images: [
+      'projects/roommate-dashboard.png',
+      'projects/roommate-discover.png',
+      'projects/roommate-properties.png',
+    ],
+    featured: true,
+    color: '#F59E0B',
+  },
+  {
+    title: 'OnboardOS',
+    description:
+      'Autonomous multi-agent employee onboarding and placement orchestrator for engineering teams. Automates corporate identity provisioning, GitHub-verified skill mapping, team placement scoring, hybrid RAG 30-day guides, and human-in-the-loop approvals.',
+    tags: ['Python', 'Multi-Agent AI', 'Hybrid RAG', 'Vercel'],
+    github: 'https://github.com/Athul-Titus/Onboard',
+    liveUrl: 'https://onboard-two-khaki.vercel.app',
+    images: [
+      'projects/onboard-1.png',
+      'projects/onboard-2.png',
+      'projects/onboard-3.png',
+    ],
+    featured: true,
+    color: '#3B82F6',
   },
   {
     title: 'QSafe (BB84 Quantum Key Distribution)',
@@ -23,7 +69,7 @@ export const projects = [
     tags: ['Qiskit', 'Flask', 'React', 'Quantum Computing', 'TypeScript'],
     github: 'https://github.com/Athul-Titus/bb84_new',
     liveUrl: null,
-    featured: true,
+    featured: false,
     color: '#6929C4',
   },
   {
@@ -33,8 +79,19 @@ export const projects = [
     tags: ['Python', 'scikit-learn', 'Streamlit', 'ML', 'Data Science'],
     github: 'https://github.com/Athul-Titus/WorldCup_Predictor',
     liveUrl: 'https://worldcup-predictor-athul.streamlit.app/',
+    image: 'projects/worldcup.png',
     featured: true,
     color: '#009B77',
+  },
+  {
+    title: 'LLM-EduAttackGraph',
+    description:
+      'Research-grounded, human-in-the-loop security vulnerability analysis platform for educational web applications. Extends the IEEE LLM-EduAttackGraph framework with website fingerprinting and analyst decision support.',
+    tags: ['Python', 'FastAPI', 'React', 'LLM', 'Cybersecurity'],
+    github: 'https://github.com/Athul-Titus/EduAttackGraph',
+    liveUrl: null,
+    featured: false,
+    color: '#EF4444',
   },
   {
     title: 'Green-Coin',
@@ -118,7 +175,7 @@ export const skills = [
 export const education = [
   {
     school: 'APJ Abdul Kalam Technological University (KTU)',
-    period: '2022 – Present',
+    period: '2023 – 2027',
     degree: 'B.Tech in Computer Science & Engineering (Data Science)',
   },
 ];

@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { projects } from '../constants';
 import Tilt3D from './Tilt3D';
 
@@ -17,6 +17,19 @@ function useReveal() {
 
 /* Browser-mockup frame with 3D tilt & parallax */
 function BrowserFrame({ project, isReverse }) {
+  const gallery = project.images?.length ? project.images : project.image ? [project.image] : [];
+  const [activeIdx, setActiveIdx] = useState(0);
+
+  const handlePrev = (e) => {
+    e.stopPropagation();
+    setActiveIdx((prev) => (prev - 1 + gallery.length) % gallery.length);
+  };
+
+  const handleNext = (e) => {
+    e.stopPropagation();
+    setActiveIdx((prev) => (prev + 1) % gallery.length);
+  };
+
   return (
     <Tilt3D
       maxTilt={8}
@@ -39,39 +52,80 @@ function BrowserFrame({ project, isReverse }) {
         </div>
 
         {/* Project preview area */}
-        <div
-          className="project-preview"
-          style={{ background: `linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 40%, ${project.color}33 100%)` }}
-        >
-          {/* Decorative glow orb */}
-          <div style={{
-            position: 'absolute', top: '50%', left: '50%',
-            transform: 'translate(-50%, -50%)',
-            width: '220px', height: '220px',
-            borderRadius: '50%',
-            background: `radial-gradient(circle, ${project.color}45 0%, transparent 70%)`,
-            filter: 'blur(35px)',
-          }} />
-          <div className="project-preview-inner">
-            <div
-              style={{
-                width: 60, height: 60, borderRadius: '16px',
-                background: project.color, margin: '0 auto 1.1rem',
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
-                fontSize: '1.6rem', boxShadow: `0 10px 32px ${project.color}70`,
-                transform: 'translateZ(30px)',
-              }}
-            >
-              {project.tags[0]?.charAt(0) || '💡'}
-            </div>
-            <div className="project-preview-title" style={{ transform: 'translateZ(25px)' }}>
-              {project.title}
-            </div>
-            <div className="project-preview-sub" style={{ transform: 'translateZ(20px)' }}>
-              {project.tags.slice(0, 2).join(' · ')}
+        {gallery.length > 0 ? (
+          <div className="project-preview project-preview-image">
+            <img
+              src={`${import.meta.env.BASE_URL}${gallery[activeIdx]}`}
+              alt={`${project.title} preview ${activeIdx + 1}`}
+              className="project-preview-img"
+            />
+            {gallery.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  onClick={handlePrev}
+                  aria-label="Previous screenshot"
+                  className="project-gallery-btn project-gallery-prev"
+                >
+                  ‹
+                </button>
+                <button
+                  type="button"
+                  onClick={handleNext}
+                  aria-label="Next screenshot"
+                  className="project-gallery-btn project-gallery-next"
+                >
+                  ›
+                </button>
+                <div className="project-gallery-dots">
+                  {gallery.map((img, i) => (
+                    <button
+                      key={img}
+                      type="button"
+                      onClick={(e) => { e.stopPropagation(); setActiveIdx(i); }}
+                      aria-label={`View screenshot ${i + 1}`}
+                      className={`project-gallery-dot ${i === activeIdx ? 'active' : ''}`}
+                    />
+                  ))}
+                </div>
+              </>
+            )}
+          </div>
+        ) : (
+          <div
+            className="project-preview"
+            style={{ background: `linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 40%, ${project.color}33 100%)` }}
+          >
+            {/* Decorative glow orb */}
+            <div style={{
+              position: 'absolute', top: '50%', left: '50%',
+              transform: 'translate(-50%, -50%)',
+              width: '220px', height: '220px',
+              borderRadius: '50%',
+              background: `radial-gradient(circle, ${project.color}45 0%, transparent 70%)`,
+              filter: 'blur(35px)',
+            }} />
+            <div className="project-preview-inner">
+              <div
+                style={{
+                  width: 60, height: 60, borderRadius: '16px',
+                  background: project.color, margin: '0 auto 1.1rem',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  fontSize: '1.6rem', boxShadow: `0 10px 32px ${project.color}70`,
+                  transform: 'translateZ(30px)',
+                }}
+              >
+                {project.tags[0]?.charAt(0) || '💡'}
+              </div>
+              <div className="project-preview-title" style={{ transform: 'translateZ(25px)' }}>
+                {project.title}
+              </div>
+              <div className="project-preview-sub" style={{ transform: 'translateZ(20px)' }}>
+                {project.tags.slice(0, 2).join(' · ')}
+              </div>
             </div>
           </div>
-        </div>
+        )}
       </div>
     </Tilt3D>
   );

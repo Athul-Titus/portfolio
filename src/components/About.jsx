@@ -90,7 +90,7 @@ export default function About() {
                 </svg>
                 <div>
                   <div style={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.65)', marginBottom: '0.15rem' }}>Currently Studying</div>
-                  <div style={{ fontSize: '0.88rem', fontWeight: 700, color: 'white' }}>B.Tech CSE (Data Science) · KTU · 2022–Present</div>
+                  <div style={{ fontSize: '0.88rem', fontWeight: 700, color: 'white' }}>B.Tech CSE (Data Science) · KTU · 2023–2027</div>
                 </div>
               </div>
             </div>
